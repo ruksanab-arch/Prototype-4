@@ -35,8 +35,11 @@ public class PlayerController : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
       if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
-      {
-            Debug.Log("Collided with" + collision.gameObject.name + "with poweup set to" + hasPowerup);
+        {
+        Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
+        Vector3 awayFromPlayer = (collision.gameObject.transform.position - transform.position);
+        Debug.Log("Player collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
+        enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
       }  
     } 
 }
