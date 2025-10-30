@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     {
         playerRb = GetComponent<Rigidbody>();
         focalPoint = GameObject.Find("Focal Point");
+    }   
 
     // Update is called once per frame
     void Update()
