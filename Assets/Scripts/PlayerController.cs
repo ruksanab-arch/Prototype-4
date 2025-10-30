@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     public float speed = 5.0f;
     private Rigidbody playerRb;
     private GameObject focalPoint;
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -21,8 +22,11 @@ public class PlayerController : MonoBehaviour
         playerRb.AddForce(focalPoint.transform.forward * speed * forwardInput);
 
     }
-    private void OnTriggerEnter()
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.CompareTag("Powerup"))
+        {
+            
+        }
     }
 }
