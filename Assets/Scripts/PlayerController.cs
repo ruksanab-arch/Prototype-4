@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     private GameObject focalPoint;
     public bool hasPowerup = false;
     private float powerupStrength = 15.0f;
-    
+
     // Start is called before the first frame update
     void Start()
     {
@@ -30,16 +30,23 @@ public class PlayerController : MonoBehaviour
         {
             hasPowerup = true;
             Destroy(other.gameObject);
+            StartCoroutine(PowerupCountdownRoutine());
         }
     }
     private void OnCollisionEnter(Collision collision)
     {
-      if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
+        if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
-        Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
-        Vector3 awayFromPlayer = (collision.gameObject.transform.position - transform.position);
-        Debug.Log("Player collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
-        enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
-      }  
-    } 
+            Rigidbody enemyRigidbody = collision.gameObject.GetComponent<Rigidbody>();
+            Vector3 awayFromPlayer = (collision.gameObject.transform.position - transform.position);
+            Debug.Log("Player collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
+            enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
+        }
+        IEnumerator PowerupCountdownRoutine()
+        {
+            yield return new WaitForSeconds(7);
+            hasPowerup = false;
+
+        }
+    }
 }
