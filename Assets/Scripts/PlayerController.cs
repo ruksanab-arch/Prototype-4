@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     private GameObject focalPoint;
     public bool hasPowerup = false;
     private float powerupStrength = 15.0f;
-    public GameObject powerupIndicator
+    public GameObject powerupIndicator;
 
     // Start is called before the first frame update
     void Start()
@@ -32,9 +32,10 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Powerup"))
         {
             hasPowerup = true;
+            powerupIndicator.gameObject.SetActive(true);
             Destroy(other.gameObject);
             StartCoroutine(PowerupCountdownRoutine());
-            powerupIndicator.gameObject.SetActive(true);
+            
         }
     }
     private void OnCollisionEnter(Collision collision)
