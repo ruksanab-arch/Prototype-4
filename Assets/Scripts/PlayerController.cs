@@ -42,11 +42,12 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Player collided with " + collision.gameObject.name + " with powerup set to " + hasPowerup);
             enemyRigidbody.AddForce(awayFromPlayer * powerupStrength, ForceMode.Impulse);
         }
-        IEnumerator PowerupCountdownRoutine()
+
+    }
+    IEnumerator PowerupCountdownRoutine()
         {
             yield return new WaitForSeconds(7);
             hasPowerup = false;
 
         }
-    }
 }
